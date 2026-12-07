@@ -17,15 +17,6 @@ A menu-driven C++17 student record manager developed for the SkillMe C++ / DSA v
 - Search by partial, case-insensitive name using `std::find_if`.
 - Sort by marks descending using `std::sort`.
 
-### Week 3 — Data structures and algorithms
-- `HistoryLog` is a singly linked list built from `HistoryNode` objects. Each node owns its next node with `std::unique_ptr`, and each add/edit/delete action is timestamped.
-- The history list is traversed from head to tail to show actions in the order they occurred during the current program session (the history is in-memory, not persisted between runs).
-- Recursive binary search searches the marks-descending vector. Its base case is an empty interval (`low > high`); its recursive case searches only the half that can contain the target.
-- A `std::find_if` linear search runs on the same sorted data so the two search results can be compared.
-- A recursive sum computes the average marks.
-- A benchmark compares recursive binary and linear search over a generated 100-student dataset.
-- File operations report friendly errors if opening or writing the database fails.
-
 ## Complexity notes
 
 - Linear search: **O(n)** in the worst case because it may inspect every student.
