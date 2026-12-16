@@ -1,0 +1,9 @@
+name,roll,marks
+Aarav,201,91.5
+Diya,202,84
+Kabir,203,76.5
+Meera,204,62
+Invalid Row,abc,80
+Out Of Range,205,120
+Duplicate Roll,201,88
+Bad@Name,206,77

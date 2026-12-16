@@ -1,51 +1,56 @@
 # AlgoCore — Student Record Management System
 
-A menu-driven C++17 student record manager developed for the SkillMe C++ / DSA virtual internship. The project progresses from basic records and validation to classes, persistence, STL algorithms, a hand-built linked-list history, and recursive searching.
+AlgoCore is a menu-driven C++17 student record manager developed as the SkillMe C++ / DSA internship project. It combines object-oriented programming, file persistence, STL algorithms, a linked-list action history, recursive algorithms, CSV bulk import, class reporting and a small automated test suite.
 
 ## Features
 
-### Week 1 — Core record management
-- Add, display and validate student records.
-- Positive, unique roll numbers and marks in the range 0–100.
-- Show the top scorer.
+### Student management
+- Add, display, search, edit and delete student records.
+- Validate names, positive unique roll numbers and marks from 0 to 100.
+- Show the top scorer and sort students by marks in descending order.
+- Save and reload records automatically using `students.txt`.
 
-### Week 2 — OOP, files and STL
-- `Student` is a class with private data members, a constructor, getters and controlled setters.
-- `Student.h` contains the class declaration; `Student.cpp` contains method definitions.
-- Records load from and save to `students.txt` in `name,roll,marks` CSV format.
-- Missing database file is handled as a first-run case; malformed records are skipped.
-- Search by partial, case-insensitive name using `std::find_if`.
-- Sort by marks descending using `std::sort`.
+### CSV bulk import
+- Select menu option **12** and enter a CSV file path.
+- Expected columns: `name,roll,marks` (a header row is optional).
+- Valid records are imported; malformed rows, invalid names, out-of-range marks and duplicate roll numbers are skipped.
+- The program reports imported and skipped row counts and saves successful imports to `students.txt`.
+- Names may contain letters, spaces, hyphens and apostrophes; commas are not allowed in names because this project uses a simple three-column CSV format.
 
-### Week 3 — Data structures and algorithms
-- `HistoryLog` is a singly linked list built from `HistoryNode` objects. Each node owns its next node with `std::unique_ptr`, and each add/edit/delete action is timestamped.
-- The history list is traversed from head to tail to show actions in the order they occurred during the current program session (the history is in-memory, not persisted between runs).
-- Recursive binary search searches the marks-descending vector. Its base case is an empty interval (`low > high`); its recursive case searches only the half that can contain the target.
-- A `std::find_if` linear search runs on the same sorted data so the two search results can be compared.
-- A recursive sum computes the average marks.
-- A benchmark compares recursive binary and linear search over a generated 100-student dataset.
-- File operations report friendly errors if opening or writing the database fails.
+Example `import.csv`:
 
-## Complexity notes
-
-- Linear search: **O(n)** in the worst case because it may inspect every student.
-- Binary search: **O(log n)** in the worst case because each comparison halves the remaining search interval. The data must be sorted in the same order assumed by the binary-search comparisons.
-- Linked-list append is **O(1)** because the list maintains a tail pointer; displaying the history is **O(h)** for `h` history entries.
-
-## Project structure
-
-```text
-AlgoCore/
-├── main.cpp
-├── Student.h
-├── Student.cpp
-├── HistoryLog.h
-├── HistoryLog.cpp
-├── students.txt
-├── .gitignore
-├── README.md
-└── screenshots/
+```csv
+name,roll,marks
+Aarav,201,91.5
+Diya,202,84
+Kabir,203,76.5
+Meera,204,62
+Invalid Row,abc,80
+Out Of Range,205,120
 ```
+
+### Class performance report
+- Select menu option **13** to display the number of students, class average, highest scorer, lowest scorer and grade distribution.
+- Grade bands: **A = 90–100**, **B = 80–89.99**, **C = 70–79.99**, **D = below 70**.
+- The average is the arithmetic mean of all currently loaded student marks.
+
+### Data structures and algorithms
+- `Student` encapsulates student data in private members.
+- `HistoryLog` is a singly linked list. Each `HistoryNode` owns its next node using `std::unique_ptr`; the history shows add, edit, delete and CSV import actions in chronological order during the current run.
+- Recursive binary search operates on marks sorted in descending order. Binary search requires sorted data because each comparison eliminates half of the remaining search range.
+- A `std::find_if` linear search is used as a correctness comparison.
+- A recursive sum calculates the average in the Week 3 demonstration.
+- A benchmark compares binary and linear search on a generated 100-student dataset. Timings depend on the machine and compiler settings.
+
+### Automated tests
+Run the program with `--test` to execute five small checks:
+- `testBinarySearch`
+- `testSort`
+- `testRecursiveAverage`
+- `testCsvParser`
+- `testClassReport`
+
+The test mode prints PASS/FAIL for each test and returns a non-zero exit code if any test fails.
 
 ## Build and run
 
@@ -55,19 +60,26 @@ Requires a C++17-compatible compiler such as GCC.
 g++ -std=c++17 -Wall -Wextra -Wpedantic main.cpp Student.cpp HistoryLog.cpp -o toolkit
 ```
 
-Windows:
+Run the interactive application from the project directory:
 
 ```powershell
 .\toolkit.exe
+```
+
+Run automated tests:
+
+```powershell
+.\toolkit.exe --test
 ```
 
 Linux/macOS:
 
 ```bash
 ./toolkit
+./toolkit --test
 ```
 
-Run the executable from the project directory so `students.txt` is read and written there.
+Run from the project directory so the application can locate `students.txt` and any CSV files you import.
 
 ## Menu
 
@@ -82,22 +94,23 @@ Run the executable from the project directory so `students.txt` is read and writ
 9. Recursive Binary Search by Marks
 10. Recursive Average of Marks
 11. Benchmark Binary vs Linear Search
-12. Exit
+12. Import Students from CSV
+13. Generate Class Report
+14. Exit
 
-## Data file format
+## Screenshots
 
-Each student occupies one line:
+The `screenshots/` folder contains application screenshots from earlier development stages. Include fresh Week 4 captures of the CSV import summary, generated class report and passing automated tests in the final internship presentation/demo.
 
-```text
-Lakshya,101,92.5
-Rahul,102,85
-```
+![AlgoCore main menu](screenshots/main-menu.png)
 
-Names are restricted to letters, spaces, hyphens and apostrophes so commas remain safe as CSV separators.
+![Student records table](screenshots/student-records.png)
 
-## Memory management
+![Input validation example](screenshots/input-validation.png)
 
-The history list uses `std::unique_ptr` ownership for each node's `next` pointer. No raw `new` or manual `delete` is used. The nodes are automatically destroyed when the `HistoryLog` is destroyed.
+## Memory safety and error handling
+
+The history list uses `std::unique_ptr` ownership; no raw `new` or manual `delete` is used. File operations check open/read/write failures and display friendly messages. CSV parsing validates each row before adding it to the database.
 
 ## Internship
 
