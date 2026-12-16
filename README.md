@@ -102,12 +102,6 @@ Run from the project directory so the application can locate `students.txt` and 
 
 The `screenshots/` folder contains application screenshots from earlier development stages. Include fresh Week 4 captures of the CSV import summary, generated class report and passing automated tests in the final internship presentation/demo.
 
-![AlgoCore main menu](screenshots/main-menu.png)
-
-![Student records table](screenshots/student-records.png)
-
-![Input validation example](screenshots/input-validation.png)
-
 ## Memory safety and error handling
 
 The history list uses `std::unique_ptr` ownership; no raw `new` or manual `delete` is used. File operations check open/read/write failures and display friendly messages. CSV parsing validates each row before adding it to the database.
